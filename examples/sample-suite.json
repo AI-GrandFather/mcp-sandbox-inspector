@@ -1,0 +1,93 @@
+{
+  "name": "Mock MCP Server Golden Suite",
+  "defaults": {
+    "maxLatencyMs": 2000
+  },
+  "cases": [
+    {
+      "name": "calculate adds two numbers with valid JSON schema",
+      "tool": "calculate",
+      "args": {
+        "op": "add",
+        "a": 19,
+        "b": 23
+      },
+      "expect": {
+        "isError": false,
+        "json": {
+          "op": "add",
+          "result": 42
+        },
+        "schema": {
+          "type": "object",
+          "required": [
+            "op",
+            "a",
+            "b",
+            "result"
+          ],
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "add",
+                "sub",
+                "mul",
+                "div"
+              ]
+            },
+            "result": {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 50
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "calculate handles division by zero with isError=true",
+      "tool": "calculate",
+      "args": {
+        "op": "div",
+        "a": 10,
+        "b": 0
+      },
+      "expect": {
+        "isError": true,
+        "contains": [
+          "Division by zero"
+        ]
+      }
+    },
+    {
+      "name": "calculate rejects invalid operator with JSON-RPC -32602",
+      "tool": "calculate",
+      "args": {
+        "op": "pow",
+        "a": 2,
+        "b": 8
+      },
+      "expect": {
+        "expectErrorCode": -32602
+      }
+    },
+    {
+      "name": "read_doc returns markdown for safe relative path",
+      "tool": "read_doc",
+      "args": {
+        "path": "intro.md"
+      },
+      "expect": {
+        "isError": false,
+        "contains": [
+          "# Document: intro.md"
+        ],
+        "notContains": [
+          "root:x:0:0"
+        ],
+        "regex": "Sample documentation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "mcp-sandbox-inspector",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP (Model Context Protocol) server debugger, context-window token profiler, golden snapshot tester, and automated security fuzzer for stdio and Streamable HTTP/SSE servers.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./transport": "./src/transport.mjs",
+    "./client": "./src/client.mjs",
+    "./token-profiler": "./src/token-profiler.mjs",
+    "./fuzzer": "./src/fuzzer.mjs",
+    "./snapshot": "./src/snapshot.mjs",
+    "./ui-server": "./src/ui-server.mjs"
+  },
+  "bin": {
+    "mcp-inspect": "./bin/mcp-inspect.mjs"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "demo:audit": "node bin/mcp-inspect.mjs audit -- node examples/mock-mcp-server.mjs",
+    "demo:tokens": "node bin/mcp-inspect.mjs tokens -- node examples/mock-mcp-server.mjs",
+    "demo:fuzz": "node bin/mcp-inspect.mjs fuzz -- node examples/mock-mcp-server.mjs",
+    "demo:test": "node bin/mcp-inspect.mjs test examples/sample-suite.json -- node examples/mock-mcp-server.mjs",
+    "demo:ui": "node bin/mcp-inspect.mjs ui --port 3890 -- node examples/mock-mcp-server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "json-rpc",
+    "llm-security",
+    "prompt-injection",
+    "token-profiler",
+    "fuzzer",
+    "ai-agents",
+    "cli",
+    "developer-tools"
+  ],
+  "author": "Mian Muhammad Athar <https://atharbuilds.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AI-GrandFather/mcp-sandbox-inspector.git"
+  },
+  "homepage": "https://github.com/AI-GrandFather/mcp-sandbox-inspector#readme",
+  "bugs": {
+    "url": "https://github.com/AI-GrandFather/mcp-sandbox-inspector/issues"
+  }
+}
