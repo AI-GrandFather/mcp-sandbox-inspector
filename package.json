@@ -48,5 +48,13 @@
   "homepage": "https://github.com/AI-GrandFather/mcp-sandbox-inspector#readme",
   "bugs": {
     "url": "https://github.com/AI-GrandFather/mcp-sandbox-inspector/issues"
-  }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ]
 }
