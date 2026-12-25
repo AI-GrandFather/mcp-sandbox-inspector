@@ -14,7 +14,7 @@
     "./ui-server": "./src/ui-server.mjs"
   },
   "bin": {
-    "mcp-inspect": "./bin/mcp-inspect.mjs"
+    "mcp-inspect": "bin/mcp-inspect.mjs"
   },
   "scripts": {
     "test": "node test/run.mjs",
@@ -43,7 +43,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AI-GrandFather/mcp-sandbox-inspector.git"
+    "url": "git+https://github.com/AI-GrandFather/mcp-sandbox-inspector.git"
   },
   "homepage": "https://github.com/AI-GrandFather/mcp-sandbox-inspector#readme",
   "bugs": {
