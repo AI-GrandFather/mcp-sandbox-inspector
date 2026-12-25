@@ -1,6 +1,6 @@
 {
   "name": "mcp-sandbox-inspector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency MCP (Model Context Protocol) server debugger, context-window token profiler, golden snapshot tester, and automated security fuzzer for stdio and Streamable HTTP/SSE servers.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -55,6 +55,7 @@
     "examples/",
     "README.md",
     "LICENSE",
+    "CHANGELOG.md",
     "SECURITY.md"
   ]
 }

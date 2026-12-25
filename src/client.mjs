@@ -1,6 +1,6 @@
 import { performance } from "node:perf_hooks";
 
-export const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
+export const DEFAULT_PROTOCOL_VERSION = "2025-11-25";
 
 export class McpProtocolError extends Error {
   constructor(message, { code = -32603, data = undefined, response = undefined } = {}) {
@@ -18,7 +18,7 @@ export class McpProtocolError extends Error {
  */
 export class McpClient {
   constructor(transport, {
-    clientInfo = { name: "mcp-sandbox-inspector", version: "1.0.0" },
+    clientInfo = { name: "mcp-sandbox-inspector", version: "1.1.0" },
     protocolVersion = DEFAULT_PROTOCOL_VERSION,
   } = {}) {
     if (!transport) {

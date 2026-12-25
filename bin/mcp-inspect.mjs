@@ -16,7 +16,7 @@ import {
   startUiServer,
 } from "../src/index.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 function printHelp() {
   console.log(`mcp-inspect v${VERSION} — Zero-dependency MCP server debugger, token profiler & security fuzzer

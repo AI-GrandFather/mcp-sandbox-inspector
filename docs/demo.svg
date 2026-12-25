@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 917 420" width="917" height="420" role="img" aria-label="Terminal output of mcp-inspect tokens -- node mock-mcp-server.mjs">
+<style>text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e6edf3;white-space:pre}.l{opacity:0;animation:a .15s ease-out forwards}@keyframes a{to{opacity:1}}@media (prefers-reduced-motion:reduce){.l{animation:none;opacity:1}}</style>
+<rect width="917" height="420" rx="10" fill="#0d1117" stroke="#30363d"/>
+<circle cx="24" cy="22" r="6" fill="#ff5f57"/><circle cx="44" cy="22" r="6" fill="#febc2e"/><circle cx="64" cy="22" r="6" fill="#28c840"/>
+<text x="20" y="60" style="fill:#7ee787">$</text><text x="36.86" y="60" font-weight="700">mcp-inspect tokens -- node mock-mcp-server.mjs</text>
+<g class="l" style="animation-delay:0.50s"><text x="20.0" y="92" textLength="505.8" lengthAdjust="spacingAndGlyphs">Context-Window Token Footprint: 1020 tokens across 5 tool(s)</text></g>
+<g class="l" style="animation-delay:0.55s"><text x="20.0" y="112" textLength="547.9" lengthAdjust="spacingAndGlyphs">Share of context window: 3.19% (32k) | 0.8% (128k) | 0.51% (200k)</text></g>
+<g class="l" style="animation-delay:0.60s"><text x="20.0" y="132" textLength="413.1" lengthAdjust="spacingAndGlyphs">Optimization potential: save ~149 tokens per turn</text></g>
+<g class="l" style="animation-delay:0.70s"><text x="20.0" y="172" textLength="522.7" lengthAdjust="spacingAndGlyphs">TOOL                             TOTAL    DESC  SCHEMA  ISSUES</text></g>
+<g class="l" style="animation-delay:0.75s"><text x="20.0" y="192" textLength="657.5" lengthAdjust="spacingAndGlyphs">------------------------------------------------------------------------------</text></g>
+<g class="l" style="animation-delay:0.80s"><text x="20.0" y="212" textLength="876.7" lengthAdjust="spacingAndGlyphs">enterprise_crm_super_query         552     142     391  bloated-schema, verbose-description, redundant-d</text></g>
+<g class="l" style="animation-delay:0.85s"><text x="20.0" y="232" textLength="488.9" lengthAdjust="spacingAndGlyphs">calculate                          173      13     148  ok</text></g>
+<g class="l" style="animation-delay:0.90s"><text x="20.0" y="252" textLength="488.9" lengthAdjust="spacingAndGlyphs">unvalidated_echo                   125      22      88  ok</text></g>
+<g class="l" style="animation-delay:0.95s"><text x="20.0" y="272" textLength="488.9" lengthAdjust="spacingAndGlyphs">read_doc                            90      13      64  ok</text></g>
+<g class="l" style="animation-delay:1.00s"><text x="20.0" y="292" textLength="488.9" lengthAdjust="spacingAndGlyphs">fetch_notes                         80       8      59  ok</text></g>
+<g class="l" style="animation-delay:1.10s"><text x="20.0" y="332" textLength="134.9" lengthAdjust="spacingAndGlyphs">Recommendations:</text></g>
+<g class="l" style="animation-delay:1.15s"><text x="20.0" y="352" textLength="876.7" lengthAdjust="spacingAndGlyphs">  - Save ~149 tokens per turn (~2,980 tokens over a 20-turn session) by trimming verbose/redundant descr</text></g>
+<g class="l" style="animation-delay:1.20s"><text x="20.0" y="372" textLength="725.0" lengthAdjust="spacingAndGlyphs">  - Refactor 1 bloated tool(s) exceeding 400 tokens: enterprise_crm_super_query (552).</text></g>
+<g class="l" style="animation-delay:1.25s"><text x="20.0" y="392" textLength="817.7" lengthAdjust="spacingAndGlyphs">  - Add concise parameter descriptions on 1 tool(s) to reduce LLM argument-hallucination retries.</text></g>
+</svg>

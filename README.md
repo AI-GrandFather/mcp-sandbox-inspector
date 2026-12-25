@@ -11,6 +11,16 @@ Built with Node.js 20+ standard library only—no runtime dependencies, no exter
 
 ---
 
+![Terminal demo of mcp-sandbox-inspector](docs/demo.svg)
+
+Run it without cloning or installing (Node.js 20 or newer):
+
+```bash
+npx github:AI-GrandFather/mcp-sandbox-inspector tokens -- node mock-mcp-server.mjs
+```
+
+[What changed in the latest version](CHANGELOG.md)
+
 ## Why This Exists
 
 Shipping an MCP server into an LLM agent loop creates three failure modes that ordinary unit tests miss:

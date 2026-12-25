@@ -325,12 +325,14 @@ export async function fuzzServer(client, {
         if (testCase.expectRejection && !res.isError) {
           if (testCase.category === "path-traversal") {
             findings.push({
+              // No file content came back (that is path-traversal-file-leak), so this is unproven:
+              // the parameter may only be a label, or the server may sandbox paths silently.
               ruleId: "path-traversal-accepted",
-              severity: "high",
+              severity: "medium",
               tool: tool.name,
               category: testCase.category,
               testLabel: testCase.label,
-              message: `Server accepted path-traversal payload without returning isError:true or JSON-RPC -32602.`,
+              message: `Server accepted a path-traversal payload without an error. No file content leaked; check how this value is used.`,
               evidence: text.slice(0, 180),
             });
           } else if (testCase.category === "missing-required" || testCase.category === "type-confusion") {
@@ -353,7 +355,8 @@ export async function fuzzServer(client, {
         } else if (err?.code === "TIMEOUT") {
           findings.push({
             ruleId: "request-timeout",
-            severity: "high",
+            // A slow tool with normal input is slow by design; only hostile input makes it a hang.
+            severity: testCase.category === "baseline" ? "low" : "medium",
             tool: tool.name,
             category: testCase.category,
             testLabel: testCase.label,
@@ -425,7 +428,7 @@ export function shouldFail(report, threshold) {
 /**
  * Convert fuzz report into SARIF 2.1.0 JSON for GitHub Code Scanning / CI integration.
  */
-export function toSarif(report, { toolVersion = "1.0.0" } = {}) {
+export function toSarif(report, { toolVersion = "1.1.0" } = {}) {
   const ruleMap = new Map();
   for (const f of report.findings) {
     if (!ruleMap.has(f.ruleId)) {
